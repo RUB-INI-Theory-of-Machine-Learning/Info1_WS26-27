@@ -41,6 +41,34 @@ class Playfield {
         }
     }
 }
+
+		function clear_full_rows(top_row) {
+			var full_row_idx = [];
+			
+			for var row in top_row:math.min(top_row+4, this.blockmap.size()-1) do {
+				var is_full = true;
+				for var column in 0:this.blockmap[row].size() do {
+					if this.blockmap[row][column] == 0 then {
+						is_full = false;
+						break;
+					}
+				}
+				if is_full == true then full_row_idx.push(row);
+				print("these rows are full" + full_row_idx);
+			}
+			
+			for var row_idx in full_row_idx do {
+				this.blockmap.remove(row_idx);
+				
+				var row = ["f"];
+				for 0:10 do row.push(0);
+				row.push("f");
+				
+				this.blockmap.insert(1, row);
+			}
+			
+			return full_row_idx.size();
+		}
 }
 
 # das playfield bildet das spielfeld ab und
