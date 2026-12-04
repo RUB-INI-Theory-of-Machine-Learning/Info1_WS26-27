@@ -90,7 +90,7 @@ setEventHandler("canvas.keydown", function(event) {
 });
 
 setEventHandler("canvas.keyup", function(event) {
-     if event.key == " " then refresh_interval = level_gravity[level];
+     if event.key == " " then refresh_interval = level_interval[level];
 });
 
 enterEventMode();
