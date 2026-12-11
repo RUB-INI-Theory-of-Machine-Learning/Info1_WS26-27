@@ -4,9 +4,12 @@ class Tetromino {
         var row = 0;
         var rotation = 0;
         var shape;
+		var max_rotations;
+		var previous_state;
 
         constructor(shape_) {
-            shape = shape_;
+            this.shape = shape_;
+			this.max_rotations = tetrominos[this.shape].size();
         }
 
         function blockmap() {

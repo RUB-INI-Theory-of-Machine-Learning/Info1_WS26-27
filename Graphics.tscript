@@ -8,8 +8,72 @@ class GraphicsOutput {
             this.outline_size = block_size/8;
         }
 
+
+		var sidebar_size = 7;
+        var previous_blockmap = [];
+
+
+        constructor() {
+             this.block_size = math.min(canvas.height()//22,
+canvas.width()//(12 + this.sidebar_size) );
+             this.outline_size = block_size/8;
+
+             this.previous_blockmap = Array(22, Array(12, 0));
+
+             # canvas einmalig ganz auf schwarz setzen
+             canvas.setFillColor(0,0,0);
+             canvas.clear();
+        }
+
+        function render(playfield, tetromino, next_tetromino) {
+			 var tmp_blockmap = deepcopy(playfield.blockmap);
+             playfield.insert_tetromino(tetromino);
+
+             var blockmap_difference = [];
+
+			 for var row in 0:playfield.blockmap.size() do {
+                 for var column in 0:playfield.blockmap[row].size() do {
+                           if playfield.blockmap[row][column] !=
+								this.previous_blockmap[row][column] then {
+                           if playfield.blockmap[row][column] == 0 then
+								blockmap_difference.push([row, column, "b"]);
+                           else blockmap_difference.push([row, column,
+								playfield.blockmap[row][column]]);
+                                }
+                        }
+                }
+
+                for var block in blockmap_difference do {
+                        this.draw_block(block[0], block[1], block[2]);
+                }
+
+                this.previous_blockmap = deepcopy(playfield.blockmap);
+                playfield.blockmap = tmp_blockmap;
+
+                # nächsten Tetromino zeichnen
+                var blockmap = tetrominos[next_tetromino][0];
+
+                canvas.setFillColor(0,0,0);
+                canvas.fillRect(
+                        13 * this.block_size,
+                        16 * this.block_size,
+                        4 * this.block_size,
+                        4 * this.block_size
+                );
+
+                for var row in 0:blockmap.size() do {
+                        for var column in 0:blockmap[0].size() do {
+                                if blockmap[row][column] != 0 then {
+                                        draw_block(row + 16, column + 13, blockmap[row][column]);
+                                }
+                        }
+                }
+
+
+         }
+
         # Block zeichnen an Position pos_x, pos_y mit farbe color
-    function draw_block(pos_x, pos_y, color) {
+    function draw_block(pos_y, pos_x, color) {
      # eingabeparameter:
      # pos_x: Zelle auf der x Achse der Blocks
      # pos_y: Zelle auf der y Achse
@@ -55,28 +119,6 @@ class GraphicsOutput {
 
 }
 
-    function render(playfield, tetromino) {
-         # Füllfarbe auf schwarz setzen und canvas löschen
-         canvas.setFillColor(0,0,0);
-         canvas.clear();
-
-         for var row in 0:playfield.blockmap.size() do {
-             for var column in 0:playfield.blockmap[0].size() do {
-                if (playfield.blockmap[row][column] != 0) then
-                    draw_block(column, row, playfield.blockmap[row][column]);
-            }
-         }
-
-         # wir iterieren durch die blockmap und zeichnen den Tetromino
-         for var row in 0:tetromino.blockmap().size() do {
-             for var column in 0:tetromino.blockmap()[row].size() do {
-                if (tetromino.blockmap()[row][column] != 0) then
-                    draw_block(tetromino.column + column, tetromino.row + row, tetromino.blockmap()[row][column]);
-            }
-         }
-    }
-
-}
 
 
 

@@ -5,13 +5,16 @@ class Tetromino_Pool {
     public:
         var pool = [];
 
+		constructor() {
+			this.fill_pool();
+		}
+
         function get() {
+			var tetromino = this.pool.pop();
             if this.pool.size() == 0 then {
-                print("pool is empty");
                 this.fill_pool();
-                print(this.pool);
             }
-            return this.pool.pop();
+            return tetromino;
         }
 
         function fill_pool() {
@@ -24,4 +27,8 @@ class Tetromino_Pool {
                 pool_.remove(random_index);
             }
         }
+		
+		function next() {
+			return this.pool[this.pool.size()-1];
+		}
 }

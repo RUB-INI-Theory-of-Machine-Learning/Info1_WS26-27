@@ -37,7 +37,7 @@ var refresh_interval = level_interval[level];
 setEventHandler("timer", function(event) {
         if time() - previous_time > refresh_interval then {
              previous_time = time();
-             renderer.render(playfield, current_tetromino);
+             renderer.render(playfield, current_tetromino, pool.next());
 
              # Tetromino nach unten bewegen
              current_tetromino.move_down();
@@ -86,7 +86,7 @@ setEventHandler("canvas.keydown", function(event) {
         current_tetromino.undo();
      }
 
-     renderer.render(playfield, current_tetromino);
+     renderer.render(playfield, current_tetromino, pool.next());
 });
 
 setEventHandler("canvas.keyup", function(event) {
